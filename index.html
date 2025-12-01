@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanika - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e40af;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #1e40af;
+        }
+        
+        /* Sections */
+        section {
+            padding: 5rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        section:nth-child(even) {
+            background: #f8fafc;
+        }
+        
+        h1, h2 {
+            margin-bottom: 1.5rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            text-align: center;
+        }
+        
+        /* Home Section */
+        #home {
+            text-align: center;
+            background: linear-gradient(135deg, #1e40af 0%, #3730a3 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+
+        
+        .profession {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .intro {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .typing-animation {
+            border-right: 2px solid white;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { border-color: white; }
+            51%, 100% { border-color: transparent; }
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .chatbot-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .chatbot-container iframe {
+            width: 100%;
+            height: 700px;
+            border: none;
+        }
+        
+        /* Experience Section */
+        .experience-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        .company {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .duration {
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+        
+        /* Education Section */
+        .education-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .degree {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+        
+        .institution {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .skill-category h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #1e40af;
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #475569;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .skill-tag:hover {
+            background: #1e40af;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        
+
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1e40af;
+        }
+        
+        .project-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .contact-item h3 {
+            margin-bottom: 1rem;
+            color: #1e40af;
+        }
+        
+        .contact-item a {
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            color: #1e40af;
+        }
+        
+        .coding-profiles {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .coding-profiles h3 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #1e40af;
+            font-size: 1.5rem;
+        }
+        
+        .profiles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .profile-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .profile-card h4 {
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .profile-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .profile-card:hover {
+            transform: scale(1.02);
+            background: #1e40af;
+            color: white;
+        }
+        
+        .profile-card:hover h4 {
+            color: white;
+        }
+        
+        .counter {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1e40af;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1e40af, #2563eb);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1s ease;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Kanika</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="container">
+            <h1 class="fade-in">Kanika K</h1>
+            <p class="profession typing-animation" id="typing-text"></p>
+            <p class="intro fade-in">Driven B.Tech AIDS student and Adobe Student Ambassador with 1,500+ coding problems solved. Award-winning developer creating innovative solutions in AI, healthcare technology, and data science. Transforming ideas into impactful digital experiences.</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am a B.Tech AIDS student at Sri Eshwar College of Engineering with a strong passion for competitive programming and software development. I have solved 1500+ problems across various coding platforms including LeetCode, HackerRank, and CodeChef.</p>
+                    <p>As an Adobe Student Ambassador selected among 1500+ students, I actively contribute to the tech community. My expertise spans across multiple programming languages including C, C++, Python, Java, and web technologies.</p>
+                    <p>I enjoy building innovative solutions like email management systems and healthcare applications, combining my technical skills with real-world problem-solving.</p>
+                </div>
+                <div class="chatbot-container">
+                    <iframe src="https://www.chatbase.co/chatbot-iframe/uA6ArxpJYatM4xBUHRPyC"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="container">
+            <h2 class="fade-in">Achievements</h2>
+            <div class="experience-item slide-in-left">
+                <div class="job-title">Adobe Student Ambassador</div>
+                <div class="company">Adobe</div>
+                <div class="duration">SEP 2025</div>
+                <p>Selected as campus Ambassador among <span class="counter" data-target="1500">0</span>+ students.</p>
+                <div class="progress-bar"><div class="progress-fill" data-width="95"></div></div>
+            </div>
+            <div class="experience-item slide-in-right">
+                <div class="job-title">First Prize in Freshathon'25</div>
+                <div class="company">College Competition</div>
+                <div class="duration">MAY 2025</div>
+                <p>Secured 1st prize in Freshathon 3.0 for Niramaya, an innovative project for supporting pregnant women and maternal care.</p>
+                <div class="progress-bar"><div class="progress-fill" data-width="100"></div></div>
+            </div>
+            <div class="experience-item slide-in-left">
+                <div class="job-title">Runner-Up in Creatathon'24</div>
+                <div class="company">College Competition</div>
+                <div class="duration">DEC 2024</div>
+                <p>Secured 2nd prize in Creatathon'24 for developing blog using HTML, CSS, Javascript.</p>
+                <div class="progress-bar"><div class="progress-fill" data-width="90"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-item">
+                <div class="degree">B.Tech AIDS (Artificial Intelligence & Data Science)</div>
+                <div class="institution">Sri Eshwar College of Engineering</div>
+                <div class="duration">2024 - 2028</div>
+                <p>CGPA: 8.09 (Up to 2nd semester)</p>
+            </div>
+            <div class="education-item">
+                <div class="degree">Higher Secondary Certificate (HSC)</div>
+                <div class="institution">Ponnu Matric Higher Sec School</div>
+                <div class="duration">2022 - 2024</div>
+                <p>Percentage: 92.5%</p>
+            </div>
+            <div class="education-item">
+                <div class="degree">Secondary School Leaving Certificate (SSLC)</div>
+                <div class="institution">Ponnu Matric Higher Sec School</div>
+                <div class="duration">2021 - 2022</div>
+                <p>Percentage: 93.8%</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Technologies</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Data Science</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">Matplotlib</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Tools</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">Jupyter Notebook</span>
+                        <span class="skill-tag">MySQL Workbench</span>
+                        <span class="skill-tag">IntelliJ</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Canva</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-title">Email-Scraper for Important Mails</div>
+                    <div class="duration">APR 2025</div>
+                    <p>A project designed for individuals or business professionals who need to organize their mails by filtering important emails and automatically arranging attachments into separate folders.</p>
+                </div>
+                <div class="project-card">
+                    <div class="project-title">Niramaya Website</div>
+                    <div class="duration">MAY 2025</div>
+                    <p>A developing project exclusively for pregnant women for maternal care and child care along with vaccination schedules, diet-exercise plans, emergency alert system, and direct hospital management connection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Email</h3>
+                    <p><a href="mailto:kanikakaruppusamy09@gmail.com">kanikakaruppusamy09@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>📱 Phone</h3>
+                    <p><a href="tel:+919363973485">+91 9363973485</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>💼 LinkedIn</h3>
+                    <p><a href="#">Kanika K</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>🔗 GitHub</h3>
+                    <p><a href="#">Kanika K</a></p>
+                </div>
+            </div>
+            
+            <div class="coding-profiles fade-in">
+                <h3>Coding Profiles</h3>
+                <div class="profiles-grid">
+                    <div class="profile-card">
+                        <h4>LeetCode</h4>
+                        <p><span class="counter" data-target="100">0</span>+ problems solved</p>
+                        <p>Global rank: <span class="counter" data-target="1061056">0</span></p>
+                    </div>
+                    <div class="profile-card">
+                        <h4>Skillrack</h4>
+                        <p><span class="counter" data-target="1100">0</span>+ problems solved</p>
+                        <p><span class="counter" data-target="8">0</span> Certificates | Rank: <span class="counter" data-target="14233">0</span></p>
+                    </div>
+                    <div class="profile-card">
+                        <h4>HackerRank</h4>
+                        <p>4⭐ CPP | 3⭐ SQL | 2⭐ Python & C | 1⭐ Java</p>
+                    </div>
+                    <div class="profile-card">
+                        <h4>CodeChef</h4>
+                        <p><span class="counter" data-target="404">0</span> problems solved</p>
+                        <p>Global rank: <span class="counter" data-target="179322">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Typing animation
+        const typingText = document.getElementById('typing-text');
+        const texts = ['B.Tech AIDS Student', 'Competitive Programmer', 'Adobe Student Ambassador', 'Problem Solver'];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        
+        function typeWriter() {
+            const currentText = texts[textIndex];
+            
+            if (isDeleting) {
+                typingText.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingText.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            let typeSpeed = isDeleting ? 50 : 100;
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+                typeSpeed = 500;
+            }
+            
+            setTimeout(typeWriter, typeSpeed);
+        }
+        
+        typeWriter();
+        
+        // Optimized counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                if (counter.dataset.animated) return;
+                counter.dataset.animated = 'true';
+                
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 1000;
+                const start = performance.now();
+                
+                const updateCounter = (currentTime) => {
+                    const elapsed = currentTime - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const current = Math.floor(progress * target);
+                    
+                    counter.textContent = current.toLocaleString();
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
+                };
+                
+                requestAnimationFrame(updateCounter);
+            });
+        }
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate progress bars
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 500);
+                    });
+                    
+                    // Animate counters when they come into view
+                    if (entry.target.querySelector('.counter')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Simplified click effects
+        document.querySelectorAll('.skill-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+        
+        // Throttled scroll for better performance
+        let ticking = false;
+        
+        function updateOnScroll() {
+            // Minimal scroll effects only
+            ticking = false;
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateOnScroll);
+                ticking = true;
+            }
+        });
+    </script>
+</body>
+</html>
