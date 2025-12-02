@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course - LMS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", Arial, sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .course-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .video-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .video-player {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .course-details {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .course-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .mentor-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .mentor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .mentor-details h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .mentor-details p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .course-info {
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .video-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .video-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .video-controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <button class="back-btn" onclick="goBack()">← Back to Dashboard</button>
+        <h1 id="headerTitle">Course</h1>
+    </div>
+
+    <div class="course-container">
+        <div class="video-section">
+            <div class="video-player" id="videoPlayer">
+                🎥 Video Player - Click Play to Start
+            </div>
+            <div class="video-title" id="videoTitle">Introduction to Course</div>
+            <div class="video-description" id="videoDescription">
+                Welcome to this comprehensive course. In this introduction video, we'll cover what you'll learn and how to get the most out of this course.
+            </div>
+            <div class="video-controls">
+                <button class="btn btn-primary">▶ Play</button>
+                <button class="btn btn-secondary">📝 Take Notes</button>
+                <button class="btn btn-secondary">💾 Save Progress</button>
+            </div>
+        </div>
+
+        <div class="course-details">
+            <div class="course-title" id="courseTitle">Course Title</div>
+            
+            <div class="mentor-info">
+                <div class="mentor-avatar" id="mentorAvatar">JS</div>
+                <div class="mentor-details">
+                    <h3 id="mentorName">John Smith</h3>
+                    <p id="mentorBio">Senior Full Stack Developer with 8+ years experience</p>
+                </div>
+            </div>
+
+            <div class="course-info">
+                <div class="info-item">
+                    <span>Duration:</span>
+                    <span id="courseDuration">12 weeks</span>
+                </div>
+                <div class="info-item">
+                    <span>Total Videos:</span>
+                    <span id="totalVideos">45</span>
+                </div>
+                <div class="info-item">
+                    <span>Level:</span>
+                    <span id="courseLevel">Beginner to Advanced</span>
+                </div>
+                <div class="info-item">
+                    <span>Price:</span>
+                    <span id="coursePrice">$99.99</span>
+                </div>
+                <div class="info-item">
+                    <span>Students:</span>
+                    <span id="studentCount">2,847</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = '/dashboard';
+        }
+
+        // Course data
+        const courses = {
+            'web-dev': {
+                title: 'Web Development Masterclass',
+                mentor: { name: 'John Smith', bio: 'Senior Full Stack Developer with 8+ years experience', avatar: 'JS' },
+                duration: '12 weeks',
+                videos: '45',
+                level: 'Beginner to Advanced',
+                price: '$99.99',
+                students: '2,847'
+            },
+            'database': {
+                title: 'Database Design & SQL',
+                mentor: { name: 'Sarah Johnson', bio: 'Database Architect & SQL Expert', avatar: 'SJ' },
+                duration: '8 weeks',
+                videos: '32',
+                level: 'Intermediate',
+                price: '$79.99',
+                students: '1,923'
+            },
+            'python': {
+                title: 'Python Programming Complete',
+                mentor: { name: 'Mike Davis', bio: 'Python Developer & Data Scientist', avatar: 'MD' },
+                duration: '10 weeks',
+                videos: '60',
+                level: 'All Levels',
+                price: '$129.99',
+                students: '3,456'
+            },
+            'mobile': {
+                title: 'Mobile App Development',
+                mentor: { name: 'Lisa Chen', bio: 'Mobile App Developer & React Native Expert', avatar: 'LC' },
+                duration: '14 weeks',
+                videos: '55',
+                level: 'Intermediate to Advanced',
+                price: '$149.99',
+                students: '1,678'
+            }
+        };
+
+        // Get course ID from URL
+        const pathParts = window.location.pathname.split('/');
+        const courseId = pathParts[pathParts.length - 1];
+        const course = courses[courseId];
+
+        if (course) {
+            document.getElementById('headerTitle').textContent = course.title;
+            document.getElementById('courseTitle').textContent = course.title;
+            document.getElementById('mentorName').textContent = course.mentor.name;
+            document.getElementById('mentorBio').textContent = course.mentor.bio;
+            document.getElementById('mentorAvatar').textContent = course.mentor.avatar;
+            document.getElementById('courseDuration').textContent = course.duration;
+            document.getElementById('totalVideos').textContent = course.videos;
+            document.getElementById('courseLevel').textContent = course.level;
+            document.getElementById('coursePrice').textContent = course.price;
+            document.getElementById('studentCount').textContent = course.students;
+        }
+    </script>
+</body>
+</html>
